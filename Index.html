@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth Quest 🏆 — Level Up Your Money Life</title>
+<style>
+  :root{
+    --navy:#1B3358; --teal:#1F9E89; --gold:#F2B705; --coral:#FF6F59;
+    --light:#EEF3F8; --card:#ffffff; --dark:#1B3358;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;
+    background:linear-gradient(160deg,#1B3358 0%,#1F9E89 55%,#F2B705 100%);
+    background-attachment:fixed; min-height:100vh; color:var(--dark); padding-bottom:90px;
+  }
+  header{ text-align:center; padding:26px 16px 10px; color:#fff;}
+  header h1{ font-size:2.05em; text-shadow:2px 3px 0 rgba(0,0,0,0.18); letter-spacing:1px;}
+  header p{ font-size:1.02em; opacity:0.95; margin-top:6px;}
+  .stats-bar{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:16px auto; max-width:760px; padding:0 12px;}
+  .stat-pill{
+    background:rgba(255,255,255,0.94); border-radius:50px; padding:8px 16px; font-weight:bold;
+    font-size:0.9em; box-shadow:0 4px 12px rgba(0,0,0,0.14); display:flex; align-items:center; gap:6px; color:var(--navy);
+  }
+  main{ max-width:800px; margin:0 auto; padding:0 14px;}
+  .card{ background:var(--card); border-radius:22px; padding:22px; margin-bottom:18px; box-shadow:0 10px 30px rgba(27,51,88,0.2); animation:popin .35s ease;}
+  @keyframes popin{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+  .card h2{ font-size:1.4em; margin-bottom:8px; color:var(--navy);}
+  .card h3{ font-size:1.1em; margin:14px 0 8px; color:var(--navy);}
+  .card p{ line-height:1.55; margin-bottom:10px;}
+  .badge-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .badge{ background:linear-gradient(135deg,var(--gold),#FFC93C); color:var(--navy); border-radius:50px; padding:6px 14px; font-size:0.84em; font-weight:bold; box-shadow:0 3px 8px rgba(0,0,0,0.15);}
+  .badge.locked{ background:#E3E8EF; color:#9aa5b3;}
+  nav{ position:fixed; bottom:0; left:0; right:0; background:#fff; display:flex; justify-content:space-around; padding:8px 4px; box-shadow:0 -6px 18px rgba(0,0,0,0.16); z-index:50; overflow-x:auto;}
+  nav button{ background:none; border:none; font-size:0.7em; color:#9aa5b3; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; padding:6px 7px; border-radius:12px; min-width:56px; font-weight:bold;}
+  nav button .ic{ font-size:1.45em;}
+  nav button.active{ color:var(--teal); background:#E5F6F2;}
+  .hidden{ display:none !important;}
+  .btn{ background:linear-gradient(135deg,var(--navy),var(--teal)); color:#fff; border:none; border-radius:50px; padding:13px 26px; font-size:1em; font-weight:bold; cursor:pointer; box-shadow:0 6px 16px rgba(31,158,137,0.35); transition:.15s; display:inline-block;}
+  .btn:hover{ transform:translateY(-2px);}
+  .btn.secondary{ background:linear-gradient(135deg,var(--gold),#FFC93C); color:var(--navy); box-shadow:0 6px 16px rgba(242,183,5,0.35);}
+  .btn.outline{ background:#fff; color:var(--navy); border:2px solid var(--navy); box-shadow:none;}
+  .btn.danger{ background:#fff; color:var(--coral); border:2px solid var(--coral); box-shadow:none; padding:7px 14px; font-size:0.8em;}
+  input[type=number],input[type=text],input[type=date],select,textarea{
+    width:100%; padding:11px 14px; border-radius:14px; border:2px solid #E0E6EE; font-size:1em; margin:6px 0 14px; font-family:inherit;
+  }
+  input:focus, select:focus{ outline:none; border-color:var(--teal);}
+  label{ font-weight:bold; font-size:0.92em; color:var(--navy);}
+  input[type=range]{ width:100%; accent-color:var(--teal); margin:8px 0;}
+  .row{ display:flex; gap:12px; flex-wrap:wrap;}
+  .row > div{ flex:1; min-width:160px;}
+  .progress-wrap{ background:#E3E9F1; border-radius:50px; height:22px; overflow:hidden; margin:10px 0;}
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--teal),var(--navy)); border-radius:50px; transition:width .6s ease; display:flex; align-items:center; justify-content:flex-end; color:#fff; font-size:0.74em; font-weight:bold; padding-right:8px; min-width:34px;}
+  .result-box{ background:linear-gradient(135deg,#EAF7F4,#EFF3FB); border-radius:16px; padding:16px; margin-top:12px; border-left:6px solid var(--teal);}
+  .tip-box{ background:#FFF6E0; border-left:6px solid var(--gold); border-radius:16px; padding:14px 16px; margin-top:10px; font-size:0.94em;}
+  .alert-box{ background:#FFEDEA; border-left:6px solid var(--coral); border-radius:16px; padding:12px 16px; margin-top:10px; font-size:0.92em;}
+  .item-card{ display:flex; gap:14px; align-items:center; background:var(--light); border-radius:16px; padding:14px; margin-bottom:10px;}
+  .item-card .emoji{ font-size:2.1em;}
+  .item-card .meta{ flex:1;}
+  .item-card .meta .small{ display:block; margin-top:2px;}
+  .small{ font-size:0.85em; color:#5b6b7e;}
+  .mascot{ font-size:3.2em; text-align:center; margin-bottom:6px;}
+  .level-tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:50px; padding:4px 14px; font-size:0.8em; font-weight:bold; margin-bottom:8px;}
+  .confetti{ position:fixed; top:-30px; font-size:1.6em; animation:fall linear forwards; z-index:200; pointer-events:none;}
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(360deg); opacity:0.2;} }
+  .check-item{ display:flex; align-items:center; gap:12px; background:var(--light); border-radius:14px; padding:12px 16px; margin-bottom:10px; cursor:pointer; border:2px solid transparent;}
+  .check-item.done{ background:#E4FBF4; border-color:var(--teal);}
+  .check-item .box{ width:26px; height:26px; border-radius:8px; border:2px solid #C9D3DE; display:flex; align-items:center; justify-content:center; font-size:1em; flex-shrink:0; background:#fff;}
+  .check-item.done .box{ background:var(--teal); border-color:var(--teal); color:#fff;}
+  .streak-box{ display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,#FFE7C2,#D7F3EC); border-radius:18px; padding:16px; margin-bottom:14px;}
+  .streak-num{ font-size:2.4em; font-weight:bold; color:var(--coral);}
+  .alloc-bar{ display:flex; height:34px; border-radius:12px; overflow:hidden; margin:10px 0; box-shadow:inset 0 0 0 2px #E3E9F1;}
+  .alloc-seg{ display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.7em; font-weight:bold; overflow:hidden; white-space:nowrap;}
+  .legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:0.82em;}
+  .legend span{ display:inline-flex; align-items:center; gap:6px;}
+  .dot{ width:12px; height:12px; border-radius:4px; display:inline-block;}
+  .feed-card{ border:2px solid #E3E9F1; border-radius:16px; padding:14px; margin-bottom:12px;}
+  .feed-card.read{ border-color:var(--teal); background:#F1FBF8;}
+  .feed-tag{ display:inline-block; background:var(--light); color:var(--navy); border-radius:50px; padding:3px 12px; font-size:0.74em; font-weight:bold; margin-bottom:6px;}
+  .checklist-row{ display:flex; align-items:center; gap:10px; margin:8px 0; font-size:0.94em;}
+  .checklist-row .tick{ font-size:1.2em;}
+
+  /* Quote widget */
+  .quote-card{ background:linear-gradient(135deg,#1B3358,#1F9E89); color:#fff; border-radius:18px; padding:22px; text-align:center;}
+  .quote-card .qtext{ font-size:1.1em; font-style:italic; line-height:1.55;}
+  .quote-card .qauthor{ margin-top:12px; font-weight:bold; opacity:0.92;}
+
+  /* Pills (calculator / chat mode toggles) */
+  .pill-row{ display:flex; gap:8px; margin:10px 0; flex-wrap:wrap;}
+  .pill-choice{ flex:1; min-width:130px; text-align:center; padding:12px 8px; border-radius:14px; border:2px solid #E0E6EE; cursor:pointer; font-weight:bold; font-size:0.92em; transition:.15s;}
+  .pill-choice.active{ background:var(--navy); color:#fff; border-color:var(--navy);}
+
+  /* Chat */
+  .chat-window{ background:var(--light); border-radius:16px; padding:14px; height:280px; overflow-y:auto; margin-bottom:12px; display:flex; flex-direction:column; gap:10px;}
+  .msg{ max-width:80%; padding:10px 14px; border-radius:16px; font-size:0.93em; line-height:1.4;}
+  .msg.bot{ background:#fff; align-self:flex-start; border-bottom-left-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,0.08);}
+  .msg.user{ background:var(--navy); color:#fff; align-self:flex-end; border-bottom-right-radius:4px;}
+  .quick-replies{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .quick-replies button{ background:#fff; border:2px solid var(--navy); color:var(--navy); border-radius:50px; padding:8px 14px; font-size:0.85em; font-weight:bold; cursor:pointer;}
+  .quick-replies button:hover{ background:var(--navy); color:#fff;}
+  .draft-box{ background:#fff; border:2px dashed var(--navy); border-radius:14px; padding:14px; font-size:0.93em; line-height:1.5; margin-top:10px; white-space:pre-wrap;}
+
+  /* Portfolio sync helpers */
+  .sync-note{ font-size:0.8em; color:#5b6b7e; display:block; margin-top:2px;}
+  .sync-note.stale{ color:var(--coral); font-weight:bold;}
+  .platform-tag{ display:inline-block; background:#E3E9F1; color:var(--navy); border-radius:50px; padding:2px 10px; font-size:0.74em; font-weight:bold; margin-left:6px;}
+
+  /* Expense Tracker */
+  .target-row{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0;}
+  .target-box{ background:var(--light); border-radius:14px; padding:14px 12px; text-align:center;}
+  .target-box .tlabel{ font-size:0.82em; font-weight:bold; text-transform:uppercase; letter-spacing:.5px; opacity:.75;}
+  .target-box .tval{ font-size:1.5em; font-weight:900; margin:4px 0;}
+  .target-box .tamt{ font-size:0.85em; opacity:.8;}
+  .exp-bar-wrap{ background:#DDE3EA; border-radius:8px; height:22px; margin:4px 0 6px; overflow:hidden; position:relative;}
+  .exp-bar-fill{ height:100%; border-radius:8px; display:flex; align-items:center; padding-left:8px; font-size:0.78em; color:#fff; font-weight:bold; transition:width .45s; min-width:28px;}
+  .exp-bar-fill.over{ background:var(--coral)!important;}
+  .exp-bar-target-line{ position:absolute; top:0; bottom:0; width:3px; background:rgba(255,255,255,0.7); pointer-events:none;}
+  .month-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .month-tab{ padding:8px 16px; border-radius:50px; border:2px solid #DDE3EA; cursor:pointer; font-size:0.87em; font-weight:bold; background:#fff;}
+  .month-tab.active{ background:var(--navy); color:#fff; border-color:var(--navy);}
+  .exp-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid #EEF3F8;}
+  .exp-row:last-child{ border-bottom:none;}
+  .cat-dot{ width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; flex-shrink:0; vertical-align:middle;}
+  .cat-needs-dot{ background:var(--navy);}
+  .cat-wants-dot{ background:var(--coral);}
+  .cat-save-dot{ background:var(--teal);}
+  .exp-cat-tag{ font-size:0.74em; padding:2px 9px; border-radius:50px; color:#fff; font-weight:bold; display:inline-block; margin-right:6px;}
+  .tag-needs{ background:var(--navy);}
+  .tag-wants{ background:var(--coral);}
+  .tag-save{ background:var(--teal);}
+  @media(max-width:600px){ .target-row{ grid-template-columns:1fr 1fr;} }
+  @media(max-width:380px){ .target-row{ grid-template-columns:1fr;} }
+
+  footer{ text-align:center; color:#fff; opacity:0.85; font-size:0.8em; padding:18px;}
+
+  @media (max-width:600px){
+    header{ padding:18px 12px 6px;} header h1{ font-size:1.55em;} header p{ font-size:0.86em;}
+    .stat-pill{ font-size:0.74em; padding:6px 12px;}
+    main{ padding:0 10px;} .card{ padding:16px 14px; border-radius:18px;}
+    .card h2{ font-size:1.16em;} .card h3{ font-size:1em;} .card p{ font-size:0.93em;}
+    .mascot{ font-size:2.6em;}
+    nav button{ font-size:0.58em; min-width:42px; padding:6px 2px;} nav button .ic{ font-size:1.3em;}
+    .btn{ font-size:0.9em; padding:12px 18px; width:100%; text-align:center;}
+    .btn.danger, .btn[style*="flex:0 0 auto"]{ width:auto;}
+    .row > div{ min-width:100%;}
+    .item-card{ flex-wrap:wrap;}
+    .streak-num{ font-size:2em;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 Wealth Quest</h1>
+  <p>Build real money habits — one level, one goal, one smart move at a time.</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-pill">🪙 <span id="coinCount">0</span> XP coins</div>
+  <div class="stat-pill">⭐ Level <span id="levelNum">1</span> Wealth Builder</div>
+  <div class="stat-pill">🔥 <span id="streakCount">0</span>-day streak</div>
+</div>
+
+<main>
+
+  <!-- HOME -->
+  <section id="page-home" class="page">
+    <div class="card">
+      <div class="mascot">🦉✨</div>
+      <h2 style="text-align:center;">Hey, I'm Sage — your wealth-building guide.</h2>
+      <p style="text-align:center;">Most people manage money reactively — paying bills, hoping there's something left over. This is the other way round: decide where your money goes, watch your goals fill up, and make your investments and protection visible in one place.</p>
+      <p style="text-align:center;"><b>How it works:</b> set your big goals, log your investments and policies, run your numbers, and check in daily. Levels, coins and badges track your progress — but the real reward is watching your numbers move.</p>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="btn" onclick="goTo('goals')">🚀 Set your first big goal</button>
+      </div>
+    </div>
+
+    <div class="card quote-card">
+      <div style="font-size:1.6em;">💡 Daily Wisdom</div>
+      <p class="qtext" id="quoteText">"..."</p>
+      <p class="qauthor" id="quoteAuthor">— ...</p>
+      <button class="btn" style="background:#fff; color:var(--navy); margin-top:10px;" onclick="showNewQuote()">🔄 Show me another</button>
+    </div>
+
+    <div class="card">
+      <h3>📊 Your snapshot</h3>
+      <div class="row">
+        <div class="item-card" style="flex-direction:column; align-items:flex-start;">
+          <div class="emoji">🎯</div>
+          <div class="meta"><b>Saved toward goals</b><br><span class="small" id="snapGoals">₹0 across 0 goals</span></div>
+        </div>
+        <div class="item-card" style="flex-direction:column; align-items:flex-start;">
+          <div class="emoji">💼</div>
+          <div class="meta"><b>Portfolio value</b><br><span class="small" id="snapPortfolio">₹0 across 0 holdings</span></div>
+        </div>
+        <div class="item-card" style="flex-direction:column; align-items:flex-start;">
+          <div class="emoji">🛡️</div>
+          <div class="meta"><b>Insurance cover</b><br><span class="small" id="snapInsurance">₹0 across 0 policies</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏅 Your badges</h3>
+      <div class="badge-row" id="badgeRow"></div>
+      <p class="small" style="margin-top:10px;">Earn XP coins by setting goals, logging investments, adding cover, running your budget, learning, and checking in daily. Coins level you up; consistent action builds the badges that matter most — your real numbers.</p>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="page-goals" class="page hidden">
+    <div class="card">
+      <span class="level-tag">BIG GOALS</span>
+      <h2>🎯 Big Goal Tracker</h2>
+      <p>A goal without a number and a date is just a wish. Set the target, and we'll work out what you need to save each month to actually get there — no guesswork.</p>
+      <div class="row">
+        <div><label>What are you saving for?</label>
+          <select id="goalCategory">
+            <option value="House / Down payment|🏠">🏠 House / Down payment</option>
+            <option value="Car / Vehicle|🚗">🚗 Car / Vehicle</option>
+            <option value="Wedding|💍">💍 Wedding</option>
+            <option value="Higher Education|🎓">🎓 Higher Education</option>
+            <option value="Retirement Corpus|🌅">🌅 Retirement Corpus</option>
+            <option value="Emergency Fund|🛟">🛟 Emergency Fund</option>
+            <option value="Vacation / Travel|✈️">✈️ Vacation / Travel</option>
+            <option value="Child's Future|👶">👶 Child's Future</option>
+            <option value="Other Big Goal|🎁">🎁 Other Big Goal</option>
+          </select>
+        </div>
+        <div><label>Give it a name</label><input type="text" id="goalName" placeholder="e.g. Mumbai flat down payment"></div>
+      </div>
+      <div class="row">
+        <div><label>Target amount (₹)</label><input type="number" id="goalTarget" placeholder="e.g. 1500000"></div>
+        <div><label>Already saved (₹)</label><input type="number" id="goalCurrent" placeholder="e.g. 200000"></div>
+        <div><label>Target date</label><input type="date" id="goalDate"></div>
+      </div>
+      <button class="btn" onclick="addGoal()">+ Add this goal</button>
+      <div id="goalList"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="page-portfolio" class="page hidden">
+    <div class="card">
+      <span class="level-tag">PORTFOLIO</span>
+      <h2>💼 My Portfolio</h2>
+      <p>Add what you currently hold — across any account or app — so you can finally see the whole picture in one place, plus how it's spread across asset types.</p>
+      <div class="row">
+        <div><label>Investment type</label>
+          <select id="invType">
+            <option value="Stocks / Equity|📈">📈 Stocks / Equity</option>
+            <option value="Mutual Funds / SIP|📊">📊 Mutual Funds / SIP</option>
+            <option value="Fixed Deposit / RD|🏦">🏦 Fixed Deposit / RD</option>
+            <option value="PPF / EPF / NPS|🏛️">🏛️ PPF / EPF / NPS</option>
+            <option value="Gold / Sovereign Gold Bonds|🥇">🥇 Gold / Sovereign Gold Bonds</option>
+            <option value="Real Estate|🏘️">🏘️ Real Estate</option>
+            <option value="Crypto|🪙">🪙 Crypto</option>
+            <option value="Other|💰">💰 Other</option>
+          </select>
+        </div>
+        <div><label>Name / description</label><input type="text" id="invName" placeholder="e.g. HDFC Flexicap Fund"></div>
+        <div><label>Current value (₹)</label><input type="number" id="invAmount" placeholder="e.g. 85000"></div>
+      </div>
+      <div class="row">
+        <div><label>Platform / app it lives in</label><input type="text" id="invPlatform" placeholder="e.g. Groww, Zerodha, Bank app"></div>
+      </div>
+      <button class="btn" onclick="addInvestment()">+ Add to portfolio</button>
+      <p class="small" style="margin-top:6px;">🔄 We can't fetch live prices from your other apps — but we'll remind you once a month to log in to each platform and update the value here, so your portfolio stays real.</p>
+      <div id="portfolioSummary"></div>
+      <div id="portfolioList"></div>
+    </div>
+  </section>
+
+  <!-- CALCULATORS -->
+  <section id="page-calc" class="page hidden">
+    <div class="card">
+      <span class="level-tag">CALCULATORS</span>
+      <h2>📐 SIP &amp; Lumpsum Calculator</h2>
+      <p>See roughly what your money could grow into — whether you invest a little every month (SIP) or put in a lump sum today. These are estimates based on a steady assumed return, not guarantees.</p>
+      <div class="pill-row">
+        <div class="pill-choice active" id="pillSip" onclick="setCalcMode('sip')">📅 Monthly SIP</div>
+        <div class="pill-choice" id="pillLump" onclick="setCalcMode('lump')">💰 One-time Lumpsum</div>
+      </div>
+      <div class="row">
+        <div id="calcAmountLabel"><label>Monthly investment (₹)</label><input type="number" id="calcAmount" placeholder="e.g. 5000"></div>
+        <div><label>Expected annual return (%)</label><input type="number" id="calcReturn" placeholder="e.g. 11" value="11"></div>
+        <div><label>Time period (years)</label><input type="number" id="calcYears" placeholder="e.g. 15"></div>
+      </div>
+      <button class="btn" onclick="runCalc()">🧮 Calculate</button>
+      <div id="calcResult"></div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section id="page-help" class="page hidden">
+    <div class="card">
+      <span class="level-tag">HELP &amp; GUIDANCE</span>
+      <h2>💬 Ask Sage</h2>
+      <p>Have a money question? Tap a topic below and Sage will share a quick perspective. For anything that depends on your full financial picture, talk to a real, qualified advisor — Sage can help you reach out to one too.</p>
+      <div class="chat-window" id="chatWindow"></div>
+      <div class="quick-replies" id="quickReplies"></div>
+    </div>
+    <div class="card">
+      <h3>🧑‍💼 Connect with a financial advisor</h3>
+      <p>For personalised advice — tax planning, retirement projections, picking specific investments — speak to a SEBI-registered investment adviser (RIA). You can search the official register on SEBI's website (sebi.gov.in) or ask your bank for their advisory desk.</p>
+      <div class="row">
+        <div><label>What do you want help with?</label>
+          <select id="advisorTopic">
+            <option value="building a long-term investment plan|🗺️">🗺️ Building a long-term investment plan</option>
+            <option value="planning for retirement|🌅">🌅 Planning for retirement</option>
+            <option value="reviewing my insurance cover|🛡️">🛡️ Reviewing my insurance cover</option>
+            <option value="tax-saving options|🧾">🧾 Tax-saving options</option>
+            <option value="getting started as a beginner|🌱">🌱 Getting started as a beginner</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="genAdvisorDraft()">✍️ Draft a message to an advisor</button>
+      <div id="advisorDraft"></div>
+    </div>
+  </section>
+
+  <!-- INSURANCE -->
+  <section id="page-insurance" class="page hidden">
+    <div class="card">
+      <span class="level-tag">INSURANCE</span>
+      <h2>🛡️ Insurance Tracker</h2>
+      <p>Investments build your wealth — insurance protects it (and your family) if life throws a curveball. Log your policies so nothing lapses unnoticed, and see at a glance where you might have gaps.</p>
+      <div class="row">
+        <div><label>Policy type</label>
+          <select id="insType">
+            <option value="Life Insurance|❤️">❤️ Life Insurance</option>
+            <option value="Health Insurance|🏥">🏥 Health Insurance</option>
+            <option value="Vehicle Insurance|🚙">🚙 Vehicle Insurance</option>
+            <option value="Home / Property Insurance|🏡">🏡 Home / Property Insurance</option>
+            <option value="Other|🛡️">🛡️ Other</option>
+          </select>
+        </div>
+        <div><label>Provider / policy name</label><input type="text" id="insProvider" placeholder="e.g. LIC Term Plan"></div>
+      </div>
+      <div class="row">
+        <div><label>Coverage amount (₹)</label><input type="number" id="insCoverage" placeholder="e.g. 5000000"></div>
+        <div><label>Annual premium (₹)</label><input type="number" id="insPremium" placeholder="e.g. 12000"></div>
+        <div><label>Renewal date</label><input type="date" id="insRenewal"></div>
+      </div>
+      <button class="btn" onclick="addPolicy()">+ Add policy</button>
+      <div id="insuranceChecklist"></div>
+      <div id="insuranceList"></div>
+      <div class="tip-box">🧠 <b>Rule-of-thumb starting points</b> (not advice — just a place to start a conversation with an advisor): life cover of roughly 10–15× your annual income if others depend on your earnings; health cover that realistically matches treatment costs in your city; and keeping pure protection (term plans) separate from investment products tends to work out cheaper and clearer.</div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="page-budget" class="page hidden">
+    <div class="card">
+      <span class="level-tag">BUDGET PLANNER</span>
+      <h2>🧮 Monthly Budget Planner</h2>
+      <p>Same idea as a goal — give every rupee of your income a job before it lands. Try the classic <b>50/30/20 rule</b> as a starting framework:</p>
+      <label>Your monthly take-home income (₹)</label>
+      <input type="number" id="incomeAmount" placeholder="e.g. 60000">
+      <button class="btn" onclick="calcBudget()">Run my numbers 🪄</button>
+      <div id="budgetResult"></div>
+    </div>
+  </section>
+
+  <!-- EXPENSE TRACKER -->
+  <section id="page-expenses" class="page hidden">
+
+    <!-- Card 1: Set targets -->
+    <div class="card">
+      <span class="level-tag">EXPENSE TRACKER</span>
+      <h2>📊 Monthly Expense Tracker</h2>
+      <p>Set your monthly income and decide how much you want to put toward each bucket — then log your actual spending as the month goes on. See exactly how you're tracking against your own targets.</p>
+      <div class="row">
+        <div><label>Your monthly take-home income (₹)</label><input type="number" id="expIncome" placeholder="e.g. 60000"></div>
+      </div>
+      <p style="margin-top:12px; font-weight:bold;">🎯 Your target split (must add up to 100%)</p>
+      <div class="row">
+        <div><label>🏠 Needs (%)</label><input type="number" id="tgtNeeds" placeholder="e.g. 50" min="0" max="100"></div>
+        <div><label>🎉 Wants (%)</label><input type="number" id="tgtWants" placeholder="e.g. 30" min="0" max="100"></div>
+        <div><label>🌱 Save &amp; Invest (%)</label><input type="number" id="tgtSave" placeholder="e.g. 20" min="0" max="100"></div>
+      </div>
+      <button class="btn" onclick="saveExpenseTargets()">✅ Save my targets</button>
+      <div id="targetSummary"></div>
+    </div>
+
+    <!-- Card 2: Log an expense -->
+    <div class="card">
+      <h3>➕ Log an expense</h3>
+      <div class="row">
+        <div><label>Month</label><input type="month" id="expMonth"></div>
+        <div><label>Category</label>
+          <select id="expCategory">
+            <option value="needs">🏠 Needs</option>
+            <option value="wants">🎉 Wants</option>
+            <option value="save">🌱 Save &amp; Invest</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>Description</label><input type="text" id="expLabel" placeholder="e.g. Rent, Grocery, Netflix"></div>
+        <div><label>Amount (₹)</label><input type="number" id="expAmount" placeholder="e.g. 12000"></div>
+      </div>
+      <button class="btn" onclick="addExpense()">+ Log this expense</button>
+    </div>
+
+    <!-- Card 3: Monthly summary -->
+    <div class="card">
+      <h3>📅 Month-by-month view</h3>
+      <div class="month-tabs" id="expMonthTabs"></div>
+      <div id="expSummary"></div>
+    </div>
+
+  </section>
+
+  <!-- LEARN / MONEY BYTES -->
+  <section id="page-learn" class="page hidden">
+    <div class="card">
+      <span class="level-tag">MONEY BYTES</span>
+      <h2>📰 Money Bytes — Learn As You Go</h2>
+      <p>Bite-sized money concepts, explained simply — tap one open and mark it read to bank some XP. (For real-time market news and updates, trusted sources include outlets like Moneycontrol, Economic Times Markets, and the investor-education portals run by SEBI and RBI — worth bookmarking alongside this.)</p>
+      <div id="learnFeed"></div>
+    </div>
+  </section>
+
+  <!-- DAILY HABITS -->
+  <section id="page-habits" class="page hidden">
+    <div class="card">
+      <h2>✅ Daily Money Check-in</h2>
+      <div class="streak-box">
+        <div class="streak-num">🔥<span id="streakCount2">0</span></div>
+        <div><b>day streak</b><br><span class="small">A two-minute daily habit compounds into real financial control. Don't break the chain.</span></div>
+      </div>
+      <p class="small">Tick what you did today. Come back tomorrow to keep the streak alive.</p>
+      <div id="dailyChecklist"></div>
+      <div class="tip-box" id="noSpendBox">🙅 <b>No-spend streak:</b> <span id="noSpendStreakTxt">0 days</span> · Total no-spend days logged: <span id="noSpendTotalTxt">0</span>. Every "no" to an impulse buy is a "yes" to your goals — that's worth celebrating (and extra XP).</div>
+      <button class="btn secondary" onclick="finishDay()">Finish today's check-in 🌟</button>
+      <p class="small" id="dailyNote" style="margin-top:10px;"></p>
+    </div>
+  </section>
+
+</main>
+
+<nav id="navbar">
+  <button data-page="home" class="active" onclick="goTo('home')"><span class="ic">🏠</span>Home</button>
+  <button data-page="goals" onclick="goTo('goals')"><span class="ic">🎯</span>Goals</button>
+  <button data-page="portfolio" onclick="goTo('portfolio')"><span class="ic">💼</span>Portfolio</button>
+  <button data-page="insurance" onclick="goTo('insurance')"><span class="ic">🛡️</span>Cover</button>
+  <button data-page="budget" onclick="goTo('budget')"><span class="ic">🧮</span>Budget</button>
+  <button data-page="expenses" onclick="goTo('expenses')"><span class="ic">📊</span>Expenses</button>
+  <button data-page="calc" onclick="goTo('calc')"><span class="ic">📐</span>Calculators</button>
+  <button data-page="learn" onclick="goTo('learn')"><span class="ic">📰</span>Learn</button>
+  <button data-page="habits" onclick="goTo('habits')"><span class="ic">✅</span>Habits</button>
+  <button data-page="help" onclick="goTo('help')"><span class="ic">💬</span>Help</button>
+</nav>
+
+<footer>Made with 🪙 for people leveling up their money game. Your data stays only on this device — nothing is sent anywhere. Educational content only, not financial advice.</footer>
+
+<script>
+/* ---------------- STATE ---------------- */
+let state = JSON.parse(localStorage.getItem('wealthQuestState') || '{}');
+state.coins = state.coins || 0;
+state.badges = state.badges || {};
+state.streak = state.streak || 0;
+state.lastCheckin = state.lastCheckin || null;
+state.dailyChecks = state.dailyChecks || {};
+state.goals = state.goals || [];
+state.portfolio = state.portfolio || [];
+state.insurance = state.insurance || [];
+state.readTips = state.readTips || {};
+state.completedMissions = state.completedMissions || {};
+state.expenses = state.expenses || [];
+state.expenseTargets = state.expenseTargets || {needs:50, wants:30, save:20};
+state.expenseIncome = state.expenseIncome || 0;
+
+function save(){ localStorage.setItem('wealthQuestState', JSON.stringify(state)); render(); }
+function addCoins(n){ state.coins += n; popConfetti(); save(); }
+function level(){ return Math.min(15, Math.floor(state.coins/60) + 1); }
+
+const ALL_BADGES = [
+  {id:'goal', icon:'🎯', name:'Goal Setter'},
+  {id:'goalDone', icon:'🏆', name:'Goal Achiever'},
+  {id:'portfolio', icon:'💼', name:'Portfolio Builder'},
+  {id:'diversified', icon:'📊', name:'Diversified Investor'},
+  {id:'insurance', icon:'🛡️', name:'Protected'},
+  {id:'budget', icon:'🧮', name:'Budget Boss'},
+  {id:'reader', icon:'📰', name:'Money Reader'},
+  {id:'streak3', icon:'🔥', name:'3-Day Streak'},
+  {id:'streak7', icon:'⭐', name:'Week Warrior'},
+  {id:'synced', icon:'🔄', name:'Stays Updated'},
+  {id:'noSpend3', icon:'🙅', name:'Mindful Spender'},
+  {id:'noSpend7', icon:'🧘', name:'Minimalist Master'},
+];
+function unlockBadge(id){ if(!state.badges[id]){ state.badges[id]=true; popConfetti(); } }
+
+/* ---------------- NAV ---------------- */
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------- RENDER (top level) ---------------- */
+function fmt(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+function render(){
+  document.getElementById('coinCount').textContent = state.coins;
+  document.getElementById('levelNum').textContent = level();
+  document.getElementById('streakCount').textContent = state.streak;
+  document.getElementById('streakCount2').textContent = state.streak;
+
+  document.getElementById('badgeRow').innerHTML = ALL_BADGES.map(b=>
+    `<span class="badge ${state.badges[b.id]?'':'locked'}">${b.icon} ${b.name}</span>`).join('');
+
+  const goalTotal = state.goals.reduce((s,g)=>s+g.current,0);
+  document.getElementById('snapGoals').textContent = `${fmt(goalTotal)} across ${state.goals.length} goal${state.goals.length===1?'':'s'}`;
+  const portTotal = state.portfolio.reduce((s,i)=>s+i.amount,0);
+  document.getElementById('snapPortfolio').textContent = `${fmt(portTotal)} across ${state.portfolio.length} holding${state.portfolio.length===1?'':'s'}`;
+  const coverTotal = state.insurance.reduce((s,p)=>s+p.coverage,0);
+  document.getElementById('snapInsurance').textContent = `${fmt(coverTotal)} across ${state.insurance.length} polic${state.insurance.length===1?'y':'ies'}`;
+
+  renderGoals(); renderPortfolio(); renderInsurance(); renderLearn(); renderDaily(); renderNoSpend(); renderExpenses();
+}
+
+/* ---------------- GOALS ---------------- */
+function monthsBetween(dateStr){
+  if(!dateStr) return null;
+  const target = new Date(dateStr), now = new Date();
+  let months = (target.getFullYear()-now.getFullYear())*12 + (target.getMonth()-now.getMonth());
+  return Math.max(1, months);
+}
+function addGoal(){
+  const sel = document.getElementById('goalCategory').value.split('|');
+  const name = document.getElementById('goalName').value.trim() || sel[0];
+  const target = parseFloat(document.getElementById('goalTarget').value);
+  const current = parseFloat(document.getElementById('goalCurrent').value) || 0;
+  const date = document.getElementById('goalDate').value;
+  if(!target || target<=0){ alert('Add a target amount for this goal first.'); return; }
+  state.goals.push({id:Date.now(), name, emoji:sel[1], category:sel[0], target, current, date, log:[]});
+  document.getElementById('goalName').value=''; document.getElementById('goalTarget').value='';
+  document.getElementById('goalCurrent').value=''; document.getElementById('goalDate').value='';
+  if(!state.completedMissions.goal){ state.completedMissions.goal=true; unlockBadge('goal'); addCoins(20);} else addCoins(8);
+}
+function logGoalSaving(id){
+  const input = document.getElementById('logGoal_'+id);
+  const amt = parseFloat(input.value);
+  if(!amt || amt<=0) return;
+  const g = state.goals.find(x=>x.id===id);
+  g.current += amt;
+  g.log.unshift({amt, date:new Date().toLocaleDateString('en-IN')});
+  if(g.current >= g.target){ unlockBadge('goalDone'); addCoins(50); }
+  else addCoins(4);
+  save();
+}
+function removeGoal(id){
+  state.goals = state.goals.filter(g=>g.id!==id);
+  save();
+}
+function renderGoals(){
+  const box = document.getElementById('goalList');
+  if(!state.goals.length){ box.innerHTML = '<p class="small" style="margin-top:14px;">No goals yet — add your first one above. Even an emergency fund covering 3 months of expenses is a great place to start.</p>'; return; }
+  box.innerHTML = '<h3>Your goals</h3>' + state.goals.map(g=>{
+    const pct = Math.min(100, Math.round((g.current/g.target)*100));
+    const months = monthsBetween(g.date);
+    let monthlyNeed = '';
+    if(months && g.current < g.target){
+      monthlyNeed = `<p class="small">📅 To hit this by ${new Date(g.date).toLocaleDateString('en-IN')}, aim to save about <b>${fmt((g.target-g.current)/months)}/month</b> from now (${months} month${months===1?'':'s'} to go).</p>`;
+    }
+    return `
+    <div class="item-card" style="align-items:flex-start;">
+      <div class="emoji">${g.emoji}</div>
+      <div class="meta">
+        <b>${g.name}</b> <span class="small">(${g.category})</span><br>
+        <span class="small">${fmt(g.current)} / ${fmt(g.target)}</span>
+        <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%;">${pct}%</div></div>
+        ${monthlyNeed}
+        ${pct>=100 ? '<p class="tip-box">🎉 Goal complete! That target is fully funded — time to set the next one, or shift this amount toward a new priority.</p>' : ''}
+        <div class="row" style="margin-top:6px;">
+          <div><input type="number" id="logGoal_${g.id}" placeholder="Add amount saved (₹)" style="margin:0;"></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn secondary" style="flex:0 0 auto; padding:10px 16px; font-size:0.85em;" onclick="logGoalSaving(${g.id})">+ Log savings</button>
+            <button class="btn danger" style="flex:0 0 auto;" onclick="removeGoal(${g.id})">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- PORTFOLIO ---------------- */
+const TYPE_COLORS = {
+  'Stocks / Equity':'#1B3358', 'Mutual Funds / SIP':'#1F9E89', 'Fixed Deposit / RD':'#F2B705',
+  'PPF / EPF / NPS':'#FF6F59', 'Gold / Sovereign Gold Bonds':'#C99B3A', 'Real Estate':'#6C8EBF',
+  'Crypto':'#9B59B6', 'Other':'#7E8A9A'
+};
+function addInvestment(){
+  const sel = document.getElementById('invType').value.split('|');
+  const name = document.getElementById('invName').value.trim() || sel[0];
+  const amount = parseFloat(document.getElementById('invAmount').value);
+  const platform = document.getElementById('invPlatform').value.trim() || 'Not specified';
+  if(!amount || amount<=0){ alert('Add a current value for this holding first.'); return; }
+  state.portfolio.push({id:Date.now(), type:sel[0], emoji:sel[1], name, amount, platform, lastUpdated:Date.now()});
+  document.getElementById('invName').value=''; document.getElementById('invAmount').value=''; document.getElementById('invPlatform').value='';
+  if(!state.completedMissions.portfolio){ state.completedMissions.portfolio=true; unlockBadge('portfolio'); addCoins(20);} else addCoins(6);
+}
+function removeInvestment(id){ state.portfolio = state.portfolio.filter(i=>i.id!==id); save(); }
+function updateInvestmentValue(id){
+  const input = document.getElementById('syncVal_'+id);
+  const amt = parseFloat(input.value);
+  if(!amt || amt<=0) return;
+  const item = state.portfolio.find(i=>i.id===id);
+  item.amount = amt;
+  item.lastUpdated = Date.now();
+  if(!state.completedMissions.synced){ state.completedMissions.synced=true; unlockBadge('synced'); addCoins(15);} else addCoins(3);
+  save();
+}
+function daysSince(ts){ return Math.floor((Date.now()-ts)/86400000); }
+function renderPortfolio(){
+  const summary = document.getElementById('portfolioSummary');
+  const list = document.getElementById('portfolioList');
+  if(!state.portfolio.length){ summary.innerHTML=''; list.innerHTML='<p class="small" style="margin-top:10px;">Nothing logged yet — add your first holding above (an FD, SIP, PPF balance, anything counts).</p>'; return; }
+
+  const total = state.portfolio.reduce((s,i)=>s+i.amount,0);
+  const byType = {};
+  state.portfolio.forEach(i=>{ byType[i.type] = (byType[i.type]||0) + i.amount; });
+  const segs = Object.entries(byType).map(([type,amt])=>({type, amt, pct: (amt/total*100)}));
+  segs.sort((a,b)=>b.amt-a.amt);
+
+  const barHtml = segs.map(s=>`<div class="alloc-seg" style="width:${s.pct}%; background:${TYPE_COLORS[s.type]||'#999'};">${s.pct>=10?Math.round(s.pct)+'%':''}</div>`).join('');
+  const legendHtml = segs.map(s=>`<span><span class="dot" style="background:${TYPE_COLORS[s.type]||'#999'};"></span>${s.type} — ${fmt(s.amt)} (${Math.round(s.pct)}%)</span>`).join('');
+
+  let diversifyTip = '';
+  const top = segs[0];
+  if(segs.length===1){
+    diversifyTip = `<div class="tip-box">📊 Everything you've logged is in <b>${top.type}</b> right now. That's fine as a start — but spreading across a few asset types (equity, debt, gold, etc.) can help smooth out the bumps over time.</div>`;
+  } else if(top.pct > 65){
+    diversifyTip = `<div class="tip-box">📊 About <b>${Math.round(top.pct)}%</b> of your tracked portfolio sits in <b>${top.type}</b>. Concentration can pay off, but it also means one category's swings drive most of your results — worth checking if that matches your comfort with risk.</div>`;
+  } else {
+    diversifyTip = `<div class="result-box">📊 Nice spread — your largest category (<b>${top.type}</b>) is about ${Math.round(top.pct)}% of the total. That kind of balance is exactly what diversification looks like in practice.</div>`;
+    unlockBadge('diversified');
+  }
+
+  summary.innerHTML = `
+    <div class="result-box">
+      <h3>Total tracked: ${fmt(total)} across ${state.portfolio.length} holding${state.portfolio.length===1?'':'s'}</h3>
+      <div class="alloc-bar">${barHtml}</div>
+      <div class="legend">${legendHtml}</div>
+    </div>
+    ${diversifyTip}
+  `;
+  list.innerHTML = '<h3>Your holdings</h3><p class="small">🔄 Since we can’t pull live prices from outside apps, jot down the latest value here whenever you check it on the original platform — once a month keeps your numbers honest.</p>' + state.portfolio.map(i=>{
+    const age = i.lastUpdated ? daysSince(i.lastUpdated) : null;
+    const stale = age !== null && age >= 30;
+    const syncNote = age === null ? '' : `<span class="sync-note ${stale?'stale':''}">${stale? '⚠️ Last updated '+age+' days ago — open '+i.platform+' and refresh this value.' : '✅ Updated '+(age===0?'today':age+' day'+(age===1?'':'s')+' ago')}</span>`;
+    return `
+    <div class="item-card" style="align-items:flex-start;">
+      <div class="emoji">${i.emoji}</div>
+      <div class="meta">
+        <b>${i.name}</b><span class="platform-tag">${i.platform||'Not specified'}</span><br>
+        <span class="small">${i.type} — ${fmt(i.amount)}</span>
+        ${syncNote}
+        <div class="row" style="margin-top:8px;">
+          <div style="flex:1; min-width:140px;"><input type="number" id="syncVal_${i.id}" placeholder="New value (₹)"></div>
+          <button class="btn secondary" style="flex:0 0 auto;" onclick="updateInvestmentValue(${i.id})">🔄 Update value</button>
+        </div>
+      </div>
+      <button class="btn danger" onclick="removeInvestment(${i.id})">Remove</button>
+    </div>`;}).join('');
+}
+
+/* ---------------- INSURANCE ---------------- */
+function addPolicy(){
+  const sel = document.getElementById('insType').value.split('|');
+  const provider = document.getElementById('insProvider').value.trim() || sel[0];
+  const coverage = parseFloat(document.getElementById('insCoverage').value) || 0;
+  const premium = parseFloat(document.getElementById('insPremium').value) || 0;
+  const renewal = document.getElementById('insRenewal').value;
+  if(!coverage){ alert('Add a coverage amount for this policy.'); return; }
+  state.insurance.push({id:Date.now(), type:sel[0], emoji:sel[1], provider, coverage, premium, renewal});
+  document.getElementById('insProvider').value=''; document.getElementById('insCoverage').value='';
+  document.getElementById('insPremium').value=''; document.getElementById('insRenewal').value='';
+  if(!state.completedMissions.insurance){ state.completedMissions.insurance=true; unlockBadge('insurance'); addCoins(20);} else addCoins(8);
+}
+function removePolicy(id){ state.insurance = state.insurance.filter(p=>p.id!==id); save(); }
+function daysUntil(dateStr){
+  if(!dateStr) return null;
+  return Math.ceil((new Date(dateStr) - new Date())/86400000);
+}
+function renderInsurance(){
+  const checklist = document.getElementById('insuranceChecklist');
+  const list = document.getElementById('insuranceList');
+  const hasLife = state.insurance.some(p=>p.type==='Life Insurance');
+  const hasHealth = state.insurance.some(p=>p.type==='Health Insurance');
+  const hasVehicle = state.insurance.some(p=>p.type==='Vehicle Insurance');
+  checklist.innerHTML = `
+    <h3>Essentials checklist</h3>
+    <div class="checklist-row"><span class="tick">${hasLife?'✅':'⬜'}</span> Life insurance ${hasLife?'— logged':'— not logged yet (matters most if others depend on your income)'}</div>
+    <div class="checklist-row"><span class="tick">${hasHealth?'✅':'⬜'}</span> Health insurance ${hasHealth?'— logged':'— not logged yet (medical costs are one of the most common budget-wreckers)'}</div>
+    <div class="checklist-row"><span class="tick">${hasVehicle?'✅':'⬜'}</span> Vehicle insurance ${hasVehicle?'— logged':'— add it if you own a vehicle (legally required in India)'}</div>
+  `;
+  if(hasLife && hasHealth) unlockBadge('insurance');
+
+  if(!state.insurance.length){ list.innerHTML='<p class="small" style="margin-top:10px;">No policies logged yet — add one above to start tracking your cover and renewal dates in one place.</p>'; return; }
+
+  list.innerHTML = '<h3>Your policies</h3>' + state.insurance.map(p=>{
+    const days = daysUntil(p.renewal);
+    let renewalNote = '';
+    if(days!==null){
+      if(days < 0) renewalNote = `<span class="small" style="color:var(--coral); font-weight:bold;">⚠️ Renewal date has passed — check if it's lapsed</span>`;
+      else if(days <= 30) renewalNote = `<span class="small" style="color:var(--coral); font-weight:bold;">⏳ Renews in ${days} day${days===1?'':'s'} — don't let it lapse</span>`;
+      else renewalNote = `<span class="small">📅 Renews on ${new Date(p.renewal).toLocaleDateString('en-IN')}</span>`;
+    }
+    return `
+    <div class="item-card">
+      <div class="emoji">${p.emoji}</div>
+      <div class="meta"><b>${p.provider}</b> <span class="small">(${p.type})</span><br>
+      <span class="small">Cover: ${fmt(p.coverage)}${p.premium?' · Premium: '+fmt(p.premium)+'/yr':''}</span><br>${renewalNote}</div>
+      <button class="btn danger" onclick="removePolicy(${p.id})">Remove</button>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- BUDGET ---------------- */
+function calcBudget(){
+  const amt = parseFloat(document.getElementById('incomeAmount').value);
+  const box = document.getElementById('budgetResult');
+  if(!amt || amt<=0){ box.innerHTML = '<p class="tip-box">Pop in your monthly take-home income first — even a rough number works.</p>'; return; }
+  const needs = Math.round(amt*0.5), wants = Math.round(amt*0.3), save_ = amt-needs-wants;
+  box.innerHTML = `
+    <div class="result-box">
+      <h3>A starting split for ${fmt(amt)}/month:</h3>
+      <p>🏠 <b>Needs: ${fmt(needs)}</b> — rent/EMI, groceries, utilities, transport, insurance premiums. The non-negotiables.</p>
+      <div class="progress-wrap"><div class="progress-fill" style="width:50%; background:linear-gradient(90deg,#1B3358,#3D5A80);">50%</div></div>
+      <p>🎉 <b>Wants: ${fmt(wants)}</b> — eating out, subscriptions, hobbies, travel. Life isn't just spreadsheets.</p>
+      <div class="progress-wrap"><div class="progress-fill" style="width:30%; background:linear-gradient(90deg,#FF6F59,#FFA53D);">30%</div></div>
+      <p>🌱 <b>Save & Invest: ${fmt(save_)}</b> — goals, emergency fund, SIPs, retirement. Treat this like a bill you pay yourself.</p>
+      <div class="progress-wrap"><div class="progress-fill" style="width:20%;">20%</div></div>
+      <p style="margin-top:10px;">💡 As your income grows, try to grow this last slice faster than your spending — even pushing it from 20% toward 25-30% over a few years adds up to a dramatically different financial future.</p>
+    </div>`;
+  if(!state.completedMissions.budget){ state.completedMissions.budget=true; unlockBadge('budget'); addCoins(20);} else addCoins(5);
+}
+
+/* ---------------- LEARN / MONEY BYTES ---------------- */
+const TIPS = [
+  {id:'t1', cat:'Investing Basics', icon:'📊', title:'What is an SIP?', text:"A Systematic Investment Plan means putting a fixed amount into a mutual fund on a set schedule — building wealth steadily, in good markets and bad, without needing to time anything."},
+  {id:'t2', cat:'Investing Basics', icon:'🥚', title:"Spreading the risk", text:"Diversification — splitting money across asset types like equity, debt, gold and property — means a dip in one area doesn't sink your whole plan. It won't maximize any single bet, but it tends to smooth the ride."},
+  {id:'t3', cat:'Saving Strategies', icon:'🛟', title:'The emergency fund comes first', text:"Before chasing higher returns, most planners suggest parking 3-6 months of essential expenses somewhere easy to access. It's what stops a job loss or medical bill from turning into a debt spiral."},
+  {id:'t4', cat:'Money Concepts', icon:'📉', title:'Why inflation quietly matters', text:"Money sitting idle loses buying power every year — what costs ₹100 today may cost noticeably more in a decade. That's the core argument for investing, not just saving, toward long-term goals."},
+  {id:'t5', cat:'Insurance', icon:'❤️', title:'Term plans vs. investment-linked policies', text:"A pure term plan offers a large payout to your family at a relatively low premium. Many planners suggest keeping protection (insurance) and growth (investing) as two separate decisions, rather than bundled products that can do both less efficiently."},
+  {id:'t6', cat:'Tax & Savings', icon:'🧾', title:'Tax-saving with a purpose', text:"Instruments like PPF, ELSS funds, and NPS can lower your taxable income — but the best approach is picking ones that also match a real goal of yours, not just chasing the deduction each March."},
+  {id:'t7', cat:'Money Psychology', icon:'🧠', title:'Watch for lifestyle creep', text:"As income rises, spending often rises just as fast — leaving the savings rate unchanged. A simple fix: whenever you get a raise, commit a fixed share of it to savings/investing before your lifestyle adjusts to the new number."},
+  {id:'t8', cat:'Investing Basics', icon:'⏳', title:'Time in the market vs. timing it', text:"Predicting market highs and lows consistently is famously hard — even professionals mostly don't manage it. Staying invested steadily through ups and downs has historically tended to beat frequent in-and-out moves."},
+  {id:'t9', cat:'Money Concepts', icon:'🏦', title:'Good debt vs. bad debt', text:"A home or education loan can build an asset or a skill — often considered 'good debt' when manageable. High-interest debt for day-to-day spending works against you fast; clearing that first usually beats most investment returns."},
+  {id:'t10', cat:'Saving Strategies', icon:'🎯', title:'Automate it and forget it', text:"Set an auto-transfer to your savings or investment account for the day your salary lands. When saving happens before you see the money, it stops being a monthly decision — and willpower stops being the bottleneck."},
+  {id:'t11', cat:'Money Concepts', icon:'🔁', title:'The magic of compounding, restated', text:"Returns on your returns is the whole game. ₹5,000/month for 25 years at a steady rate can end up mostly made of growth, not your contributions — which is exactly why starting sooner matters more than starting big."},
+  {id:'t12', cat:'Insurance', icon:'🏥', title:"Don't let employer cover be your only health cover", text:"Group health insurance through work is useful, but it usually disappears the moment you change or lose a job — often exactly when you can least afford a gap. A personal policy adds continuity."},
+];
+function markRead(id){
+  if(!state.readTips[id]){ state.readTips[id]=true; addCoins(4); }
+  const readCount = Object.keys(state.readTips).length;
+  if(readCount>=5) unlockBadge('reader');
+  save();
+}
+function renderLearn(){
+  const box = document.getElementById('learnFeed');
+  box.innerHTML = TIPS.map(t=>{
+    const read = !!state.readTips[t.id];
+    return `
+    <div class="feed-card ${read?'read':''}">
+      <span class="feed-tag">${t.cat}</span>
+      <h3 style="margin-top:2px;">${t.icon} ${t.title}</h3>
+      <p>${t.text}</p>
+      <button class="btn ${read?'outline':'secondary'}" style="padding:9px 18px; font-size:0.85em;" onclick="markRead('${t.id}')">${read?'✓ Marked as read':'Mark as read (+4 XP)'}</button>
+    </div>`;
+  }).join('');
+}
+
+/* ---------------- DAILY HABITS ---------------- */
+const DAILY_ITEMS = [
+  {id:'track', icon:'📝', text:"I tracked or reviewed today's spending"},
+  {id:'goal_check', icon:'🎯', text:'I checked progress on at least one goal'},
+  {id:'no_impulse', icon:'⏸️', text:'I paused on an impulse purchase and thought it through'},
+  {id:'portfolio_check', icon:'💼', text:'I glanced at my portfolio or investments — without panic-trading'},
+  {id:'learned', icon:'📰', text:'I read one Money Byte or learned something new'},
+  {id:'no_spend', icon:'🙅', text:'No-spend day — I spent nothing on non-essentials today'},
+];
+function todayKey(){ return new Date().toISOString().slice(0,10); }
+function renderDaily(){
+  const today = todayKey();
+  state.dailyChecks[today] = state.dailyChecks[today] || {};
+  document.getElementById('dailyChecklist').innerHTML = DAILY_ITEMS.map(item=>{
+    const done = !!state.dailyChecks[today][item.id];
+    return `<div class="check-item ${done?'done':''}" onclick="toggleCheck('${item.id}')">
+      <div class="box">${done?'✓':''}</div><div>${item.icon} ${item.text}</div></div>`;
+  }).join('');
+  const doneCount = Object.values(state.dailyChecks[today]).filter(Boolean).length;
+  document.getElementById('dailyNote').textContent = doneCount===DAILY_ITEMS.length
+    ? "All done for today — that's the whole game, repeated daily. Lock in your streak below. 🔥"
+    : `${doneCount}/${DAILY_ITEMS.length} done today. Tick a few more, then finish your check-in.`;
+}
+function toggleCheck(id){
+  const today = todayKey();
+  state.dailyChecks[today] = state.dailyChecks[today] || {};
+  state.dailyChecks[today][id] = !state.dailyChecks[today][id];
+  save();
+}
+function finishDay(){
+  const today = todayKey();
+  const checks = state.dailyChecks[today] || {};
+  const doneCount = Object.values(checks).filter(Boolean).length;
+  if(doneCount===0){ alert('Tick at least one box first — small actions still count.'); return; }
+  if(state.lastCheckin === today){ alert("You've already locked in today's check-in. See you tomorrow!"); return; }
+  const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+  state.streak = (state.lastCheckin === yesterday) ? state.streak+1 : 1;
+  state.lastCheckin = today;
+  let bonus = 0;
+  let noSpendMsg = '';
+  if(checks['no_spend']){
+    state.noSpendStreak = (state.lastNoSpend === yesterday) ? (state.noSpendStreak||0)+1 : 1;
+    state.lastNoSpend = today;
+    state.noSpendTotal = (state.noSpendTotal||0) + 1;
+    bonus += 10;
+    noSpendMsg = ` Plus +10 XP for a no-spend day — that's ${state.noSpendStreak} in a row! 🙅`;
+    if(state.noSpendStreak>=3) unlockBadge('noSpend3');
+    if(state.noSpendStreak>=7) unlockBadge('noSpend7');
+  }
+  const earned = 6 + doneCount*3 + bonus;
+  addCoins(earned);
+  if(state.streak>=3) unlockBadge('streak3');
+  if(state.streak>=7) unlockBadge('streak7');
+  save();
+  alert(`Logged! +${earned} XP coins. Streak: ${state.streak} day${state.streak>1?'s':''} 🔥${noSpendMsg}`);
+}
+
+/* ---------------- NO-SPEND STATS ---------------- */
+function renderNoSpend(){
+  const el1 = document.getElementById('noSpendStreakTxt');
+  const el2 = document.getElementById('noSpendTotalTxt');
+  if(el1) el1.textContent = (state.noSpendStreak||0) + ' day' + ((state.noSpendStreak||0)===1?'':'s');
+  if(el2) el2.textContent = state.noSpendTotal||0;
+}
+
+/* ---------------- DAILY WISDOM QUOTES ---------------- */
+const QUOTES = [
+  {q:"Someone is sitting in the shade today because someone planted a tree a long time ago.", a:"Warren Buffett"},
+  {q:"The big money is not in the buying and the selling, but in the waiting.", a:"Charlie Munger"},
+  {q:"Know what you own, and know why you own it.", a:"Peter Lynch"},
+  {q:"An investment in knowledge pays the best interest.", a:"Benjamin Franklin"},
+  {q:"The four most dangerous words in investing are: this time it's different.", a:"Sir John Templeton"},
+  {q:"It's not how much money you make, but how much money you keep.", a:"Robert Kiyosaki"},
+  {q:"Risk comes from not knowing what you are doing.", a:"Warren Buffett"},
+  {q:"In investing, what is comfortable is rarely profitable.", a:"Robert Arnott"},
+  {q:"The stock market is a device for transferring money from the impatient to the patient.", a:"Warren Buffett"},
+  {q:"Do not save what is left after spending, but spend what is left after saving.", a:"Warren Buffett"},
+  {q:"Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it.", a:"Often attributed to Albert Einstein"},
+  {q:"Financial freedom is available to those who learn about it and work for it.", a:"Robert Kiyosaki"},
+  {q:"A budget is telling your money where to go instead of wondering where it went.", a:"Dave Ramsey"},
+  {q:"The goal isn't more money. The goal is living life on your terms.", a:"Chris Brogan"},
+];
+function showNewQuote(){
+  const pick = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  const t = document.getElementById('quoteText');
+  const a = document.getElementById('quoteAuthor');
+  if(t) t.textContent = '"' + pick.q + '"';
+  if(a) a.textContent = '— ' + pick.a;
+}
+
+/* ---------------- SIP / LUMPSUM CALCULATOR ---------------- */
+let calcMode = 'sip';
+function setCalcMode(mode){
+  calcMode = mode;
+  document.getElementById('pillSip').classList.toggle('active', mode==='sip');
+  document.getElementById('pillLump').classList.toggle('active', mode==='lump');
+  document.getElementById('calcAmountLabel').innerHTML = mode==='sip'
+    ? '<label>Monthly investment (₹)</label><input type="number" id="calcAmount" placeholder="e.g. 5000">'
+    : '<label>One-time amount (₹)</label><input type="number" id="calcAmount" placeholder="e.g. 100000">';
+  document.getElementById('calcResult').innerHTML = '';
+}
+function runCalc(){
+  const P = parseFloat(document.getElementById('calcAmount').value);
+  const annualRate = parseFloat(document.getElementById('calcReturn').value);
+  const years = parseFloat(document.getElementById('calcYears').value);
+  const box = document.getElementById('calcResult');
+  if(!P || P<=0 || !annualRate || annualRate<=0 || !years || years<=0){
+    box.innerHTML = '<p class="tip-box">Fill in all three fields with positive numbers to run the numbers.</p>';
+    return;
+  }
+  let future, invested, gain, explainer;
+  if(calcMode==='sip'){
+    const r = annualRate/100/12;
+    const n = years*12;
+    future = P * ((Math.pow(1+r, n) - 1) / r) * (1+r);
+    invested = P * n;
+    gain = future - invested;
+    explainer = `Investing ${fmt(P)} every month for ${years} years at an assumed ${annualRate}% annual return could grow to roughly <b>${fmt(future)}</b> — of which about ${fmt(invested)} is what you put in, and ${fmt(gain)} is growth on top.`;
+  } else {
+    const r = annualRate/100;
+    future = P * Math.pow(1+r, years);
+    invested = P;
+    gain = future - invested;
+    explainer = `A one-time ${fmt(P)} left to grow for ${years} years at an assumed ${annualRate}% annual return could become roughly <b>${fmt(future)}</b> — about ${fmt(gain)} of pure growth on your original amount.`;
+  }
+  box.innerHTML = `
+    <div class="result-box">
+      <h3>Estimated value: ${fmt(future)}</h3>
+      <p>${explainer}</p>
+      <p class="small" style="margin-top:8px;">⚠️ This is a simple projection assuming a constant return — real markets move up and down. Treat it as a planning compass, not a promise.</p>
+    </div>`;
+  if(!state.completedMissions.calc){ state.completedMissions.calc=true; addCoins(15);} else addCoins(3);
+  save();
+}
+
+/* ---------------- HELP CHAT (ASK SAGE) ---------------- */
+const QUICK_Q = [
+  {id:'q1', label:'💸 I only have a little to invest — where do I start?'},
+  {id:'q2', label:'⚖️ Should I pay off debt or invest first?'},
+  {id:'q3', label:'🛟 How big should my emergency fund be?'},
+  {id:'q4', label:'📅 SIP or lumpsum — which is better for me?'},
+  {id:'q5', label:'🧑‍💼 How do I find a good financial advisor?'},
+  {id:'q6', label:'📈 Markets dropped — should I panic?'},
+];
+const ANSWERS = {
+  q1: "Start with whatever feels manageable — even a few hundred rupees a month in a simple mutual fund SIP builds the habit. The amount matters less at first than building the muscle of investing regularly. You can always increase it as your income grows.",
+  q2: "As a general rule of thumb: high-interest debt (like credit cards) usually costs more than most investments earn, so clearing that first tends to win. Lower-interest debt (like a home loan) can sometimes coexist with investing — it often comes down to your comfort with carrying debt while building wealth.",
+  q3: "A commonly cited starting point is 3-6 months of essential expenses, kept somewhere accessible (like a savings account or liquid fund) — not invested in anything that could lose value right when you need it most.",
+  q4: "SIPs suit money you'll have coming in regularly (like a salary) and help smooth out market ups and downs over time. A lumpsum can make sense if you've received a windfall and have a long horizon — though spreading even a lumpsum over a few months is a common way to ease into it.",
+  q5: "Look for a SEBI-registered investment adviser (RIA) — you can search the official register on sebi.gov.in. A good advisor asks about your goals before recommending products, and is upfront about how they're paid. I can help you draft an outreach message in the section below.",
+  q6: "Short-term drops are a normal part of investing — historically, markets that stay invested through the dips have tended to recover and grow over the long run. Reacting emotionally to short-term moves is one of the most common ways investors hurt their own long-term returns. If anything, a dip can be a chance to review your plan calmly, not abandon it.",
+};
+let chatHistory = [];
+function buildChat(){
+  chatHistory = [{from:'bot', text:"Hi, I'm Sage 🦉 — pick a question below and I'll share a quick perspective. For anything personal to your situation, a real advisor is always the better call."}];
+  document.getElementById('quickReplies').innerHTML = QUICK_Q.map(q=>`<button onclick="askQuick('${q.id}')">${q.label}</button>`).join('');
+  renderChat();
+}
+function askQuick(id){
+  const q = QUICK_Q.find(x=>x.id===id);
+  chatHistory.push({from:'user', text:q.label});
+  chatHistory.push({from:'bot', text:ANSWERS[id]});
+  renderChat();
+  addCoins(2);
+  save();
+}
+function renderChat(){
+  const win = document.getElementById('chatWindow');
+  if(!win) return;
+  win.innerHTML = chatHistory.map(m=>`<div class="msg ${m.from}">${m.text}</div>`).join('');
+  win.scrollTop = win.scrollHeight;
+}
+
+/* ---------------- ADVISOR DRAFT GENERATOR ---------------- */
+function genAdvisorDraft(){
+  const sel = document.getElementById('advisorTopic').value.split('|');
+  const topic = sel[0];
+  const box = document.getElementById('advisorDraft');
+  const draft = "Subject: Looking for guidance on " + topic + "\n\n" +
+    "Hello,\n\n" +
+    "I'm looking for some professional guidance on " + topic + ". I have started organising my finances on my own (tracking my goals, investments and insurance), and I'd like an experienced perspective on whether my current plan makes sense and what I might be missing.\n\n" +
+    "Could we set up a short call to discuss your services, how you're compensated, and whether we'd be a good fit to work together?\n\n" +
+    "Thank you for your time.\n\n" +
+    "Best regards";
+  box.innerHTML = '<div class="draft-box">' + draft + '</div><p class="small" style="margin-top:8px;">📋 Copy this, tweak the details, and send it to a SEBI-registered investment adviser you find on sebi.gov.in or through your bank.</p>';
+  addCoins(5);
+  save();
+}
+
+/* ---------------- EXPENSE TRACKER ---------------- */
+function currentMonthKey(){
+  const n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0');
+}
+function monthLabel(key){
+  const [y,m] = key.split('-');
+  const d = new Date(+y, +m-1, 1);
+  return d.toLocaleString('en-IN',{month:'short', year:'numeric'});
+}
+
+function saveExpenseTargets(){
+  const income = parseFloat(document.getElementById('expIncome').value) || 0;
+  const n = parseFloat(document.getElementById('tgtNeeds').value);
+  const w = parseFloat(document.getElementById('tgtWants').value);
+  const s = parseFloat(document.getElementById('tgtSave').value);
+  if(isNaN(n)||isNaN(w)||isNaN(s)||n<0||w<0||s<0){
+    alert('Enter valid percentages for all three buckets.'); return;
+  }
+  if(Math.round(n+w+s) !== 100){
+    alert('The three percentages must add up to exactly 100%. Currently they add up to ' + (n+w+s) + '%.'); return;
+  }
+  state.expenseTargets = {needs:n, wants:w, save:s};
+  state.expenseIncome = income;
+  if(!state.completedMissions.expTarget){ state.completedMissions.expTarget=true; addCoins(15);} else addCoins(3);
+  save();
+}
+
+function addExpense(){
+  const month = document.getElementById('expMonth').value || currentMonthKey();
+  const cat = document.getElementById('expCategory').value;
+  const label = document.getElementById('expLabel').value.trim() || cat;
+  const amount = parseFloat(document.getElementById('expAmount').value);
+  if(!amount || amount<=0){ alert('Enter a positive amount.'); return; }
+  state.expenses.push({id:Date.now(), month, cat, label, amount});
+  document.getElementById('expLabel').value='';
+  document.getElementById('expAmount').value='';
+  addCoins(2);
+}
+
+function removeExpense(id){
+  state.expenses = state.expenses.filter(e=>e.id!==id);
+  save();
+}
+
+let activeExpMonth = currentMonthKey();
+
+function renderExpenses(){
+  const income = state.expenseIncome;
+  const tgt = state.expenseTargets;
+
+  /* Populate target fields with saved values */
+  const fi = document.getElementById('expIncome');
+  const tn = document.getElementById('tgtNeeds');
+  const tw = document.getElementById('tgtWants');
+  const ts = document.getElementById('tgtSave');
+  if(fi && !fi.value && income) fi.value = income;
+  if(tn && !tn.value) tn.value = tgt.needs;
+  if(tw && !tw.value) tw.value = tgt.wants;
+  if(ts && !ts.value) ts.value = tgt.save;
+
+  /* Default month input to today */
+  const em = document.getElementById('expMonth');
+  if(em && !em.value) em.value = currentMonthKey();
+
+  /* Target summary card */
+  const tBox = document.getElementById('targetSummary');
+  if(tBox){
+    if(income > 0){
+      const needsAmt = income * tgt.needs / 100;
+      const wantsAmt = income * tgt.wants / 100;
+      const saveAmt = income * tgt.save / 100;
+      tBox.innerHTML = `
+        <div class="target-row">
+          <div class="target-box">
+            <div class="tlabel" style="color:var(--navy);">🏠 Needs</div>
+            <div class="tval" style="color:var(--navy);">${tgt.needs}%</div>
+            <div class="tamt">${fmt(needsAmt)}/mo</div>
+          </div>
+          <div class="target-box">
+            <div class="tlabel" style="color:var(--coral);">🎉 Wants</div>
+            <div class="tval" style="color:var(--coral);">${tgt.wants}%</div>
+            <div class="tamt">${fmt(wantsAmt)}/mo</div>
+          </div>
+          <div class="target-box">
+            <div class="tlabel" style="color:var(--teal);">🌱 Save</div>
+            <div class="tval" style="color:var(--teal);">${tgt.save}%</div>
+            <div class="tamt">${fmt(saveAmt)}/mo</div>
+          </div>
+        </div>`;
+    } else {
+      tBox.innerHTML = '';
+    }
+  }
+
+  /* Build list of months that have entries (+ current month always) */
+  const monthsSet = new Set([currentMonthKey()]);
+  state.expenses.forEach(e=>monthsSet.add(e.month));
+  const months = Array.from(monthsSet).sort().reverse();
+
+  if(!months.includes(activeExpMonth)) activeExpMonth = months[0];
+
+  const tabsEl = document.getElementById('expMonthTabs');
+  if(tabsEl){
+    tabsEl.innerHTML = months.map(m=>
+      `<div class="month-tab${m===activeExpMonth?' active':''}" onclick="switchExpMonth('${m}')">${monthLabel(m)}</div>`
+    ).join('');
+  }
+
+  const summaryEl = document.getElementById('expSummary');
+  if(!summaryEl) return;
+
+  const monthExpenses = state.expenses.filter(e=>e.month===activeExpMonth);
+
+  const totals = {needs:0, wants:0, save:0};
+  monthExpenses.forEach(e=>{ if(totals[e.cat]!==undefined) totals[e.cat]+=e.amount; });
+  const grandTotal = totals.needs + totals.wants + totals.save;
+
+  const CAT_META = {
+    needs:{label:'🏠 Needs', color:'var(--navy)', tag:'tag-needs', dot:'cat-needs-dot'},
+    wants:{label:'🎉 Wants', color:'var(--coral)', tag:'tag-wants', dot:'cat-wants-dot'},
+    save:{label:'🌱 Save & Invest', color:'var(--teal)', tag:'tag-save', dot:'cat-save-dot'},
+  };
+
+  let barsHtml = '';
+  if(income > 0){
+    barsHtml = ['needs','wants','save'].map(cat=>{
+      const meta = CAT_META[cat];
+      const spent = totals[cat];
+      const target = income * tgt[cat] / 100;
+      const spentPct = Math.min(150, (spent/income)*100);
+      const targetPct = tgt[cat];
+      const isOver = spent > target;
+      const statusText = isOver
+        ? "Over by " + fmt(spent-target)
+        : (target - spent > 0 ? fmt(target-spent) + " remaining" : "Exactly on target");
+      return `
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:0.9em;">
+            <span>${meta.label}</span>
+            <span style="color:${isOver?'var(--coral)':'inherit'}">${fmt(spent)} / ${fmt(target)} · <span style="font-weight:normal; font-size:0.9em;">${statusText}</span></span>
+          </div>
+          <div class="exp-bar-wrap">
+            <div class="exp-bar-fill${isOver?' over':''}" style="width:${spentPct}%; background:${meta.color};">${Math.round(spentPct)}%</div>
+            <div class="exp-bar-target-line" style="left:${targetPct}%;"></div>
+          </div>
+        </div>`;
+    }).join('') + `<p class="small">Total logged: ${fmt(grandTotal)}${income?' of '+fmt(income)+' income':''} · White line = your target.</p>`;
+  } else {
+    barsHtml = '<p class="tip-box">📌 Set your income and targets in the card above to see progress bars against your goals.</p>';
+  }
+
+  const logRows = monthExpenses.length
+    ? monthExpenses.slice().reverse().map(e=>{
+        const meta = CAT_META[e.cat] || CAT_META.needs;
+        return `<div class="exp-row">
+          <div style="flex:1; min-width:0;">
+            <span class="exp-cat-tag ${meta.tag}">${meta.label.split(' ')[1]}</span>
+            <span style="font-size:0.95em;">${e.label}</span>
+          </div>
+          <b style="white-space:nowrap;">${fmt(e.amount)}</b>
+          <button class="btn danger" style="padding:5px 10px; font-size:0.78em;" onclick="removeExpense(${e.id})">✕</button>
+        </div>`;
+      }).join('')
+    : '<p class="small" style="margin-top:10px;">No expenses logged for this month yet. Add your first one above.</p>';
+
+  summaryEl.innerHTML = `
+    <div style="margin-bottom:20px;">${barsHtml}</div>
+    <h3 style="margin-bottom:6px;">📋 Logged entries — ${monthLabel(activeExpMonth)}</h3>
+    ${logRows}`;
+}
+
+function switchExpMonth(m){
+  activeExpMonth = m;
+  renderExpenses();
+}
+
+/* ---------------- CONFETTI ---------------- */
+function popConfetti(){
+  const emojis = ['🪙','✨','🎉','⭐','💰'];
+  for(let i=0;i<14;i++){
+    const el = document.createElement('div');
+    el.className='confetti';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100+'vw';
+    el.style.animationDuration = (1.6+Math.random()*1.2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 3200);
+  }
+}
+
+/* ---------------- INIT ---------------- */
+buildChat();
+showNewQuote();
+render();
+</script>
+</body>
+</html>
